@@ -56,26 +56,32 @@ class AuthController extends Controller
     /**
      * Handle register
      */
-    public function register(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
+   public function register(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|string|email|max:255|unique:users',
+        'password' => 'required|string|min:6|confirmed',
+    ]);
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-            'role' => 'customer',
-        ]);
+    // Buat user baru dengan role customer
+    $user = User::create([
+        'name' => $validated['name'],
+        'email' => $validated['email'],
+        'password' => Hash::make($validated['password']),
+        'role' => 'customer',
+    ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
+    // Login user baru
+    Auth::login($user);
 
-        return redirect()->route('products.index')->with('success', 'Pendaftaran berhasil');
-    }
+    // Regenerate session
+    $request->session()->regenerate();
+
+    // Redirect ke halaman utama
+    return redirect()->route('products.index')
+                     ->with('success', 'Pendaftaran berhasil, selamat datang!');
+}
 
     /**
      * Handle logout

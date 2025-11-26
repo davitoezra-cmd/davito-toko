@@ -30,21 +30,35 @@ class ProductController extends Controller
     /**
      * Store a newly created product in storage.
      */
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'required|string',
-            'price' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
-            'category_id' => 'required|exists:categories,id',
-        ]);
+  public function store(Request $request)
+{
+    $request->validate([
+        'nama' => 'required|string|max:255',
+        'deskripsi' => 'nullable|string',
+        'kategori_id' => 'nullable|exists:categories,id',
+        'harga' => 'required|numeric|min:0',
+        'stok' => 'required|integer|min:0',
+        'gambar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'
+    ]);
 
-        Product::create($validated);
-
-        return redirect()->route('admin.products.index')
-                       ->with('success', 'Produk berhasil ditambahkan');
+    $imageName = null;
+    if ($request->hasFile('gambar')) {
+        $image = $request->file('gambar');
+        $imageName = time().'_'.$image->getClientOriginalName();
+        $image->storeAs('public/products', $imageName);
     }
+
+    Product::create([
+        'nama' => $request->nama,
+        'deskripsi' => $request->deskripsi,
+        'kategori_id' => $request->kategori_id,
+        'harga' => $request->harga,
+        'stok' => $request->stok,
+        'gambar' => $imageName
+    ]);
+
+    return redirect()->route('admin.products.index')->with('success', 'Produk berhasil ditambahkan!');
+}
 
     /**
      * Display the specified product.
@@ -76,7 +90,14 @@ class ProductController extends Controller
             'category_id' => 'required|exists:categories,id',
         ]);
 
-        $product->update($validated);
+        
+        $product->update([
+            'nama' => $validated['name'],
+            'deskripsi' => $validated['description'],
+            'harga' => $validated['price'],
+            'stok' => $validated['stock'],
+            'kategori_id' => $validated['category_id'],
+        ]);
 
         return redirect()->route('admin.products.index')
                        ->with('success', 'Produk berhasil diperbarui');

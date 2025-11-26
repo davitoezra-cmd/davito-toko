@@ -41,90 +41,70 @@
 
             <!-- Form Section -->
             <div class="px-8 py-10">
-                <form action="#" method="POST" class="space-y-6">
-                    <!-- Name Input -->
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
-                        <input type="text" 
-                               id="name" 
-                               name="name" 
-                               placeholder="Nama lengkap Anda"
-                               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
-                               required>
-                    </div>
+                <form action="{{ route('register.post') }}" method="POST" class="space-y-6">
+    @csrf
 
-                    <!-- Email Input -->
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                        <input type="email" 
-                               id="email" 
-                               name="email" 
-                               placeholder="nama@email.com"
-                               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
-                               required>
-                    </div>
-
-                    <!-- Password Input -->
-                    <div>
-                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                        <input type="password" 
-                               id="password" 
-                               name="password" 
-                               placeholder="••••••••"
-                               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
-                               required>
-                    </div>
-
-                    <!-- Confirm Password Input -->
-                    <div>
-                        <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
-                        <input type="password" 
-                               id="password_confirmation" 
-                               name="password_confirmation" 
-                               placeholder="••••••••"
-                               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
-                               required>
-                    </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit"
-                            class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out transform hover:scale-105">
-                        Daftar
-                    </button>
-                </form>
-
-                <!-- Divider -->
-                <div class="mt-6 relative">
-                    <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-gray-300"></div>
-                    </div>
-                    <div class="relative flex justify-center text-sm">
-                        <span class="px-2 bg-white text-gray-500">Atau daftar dengan</span>
-                    </div>
-                </div>
-
-                <!-- Social Buttons -->
-                <div class="mt-6 grid grid-cols-2 gap-3">
-                    <button class="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
-                        Google
-                    </button>
-                    <button class="w-full inline-flex justify-center items-center py-2.5 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
-                        Facebook
-                    </button>
-                </div>
-
-                <!-- Login Link -->
-                <p class="mt-8 text-center text-sm text-gray-600">
-                    Sudah punya akun? <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-500 transition">Masuk di sini</a>
-                </p>
-            </div>
+    @if ($errors->any())
+        <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
+            <ul class="list-disc pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
+    @endif
 
-        <!-- Footer -->
-        <p class="mt-6 text-center text-xs text-gray-500">
-            Dengan mendaftar, Anda menyetujui Syarat Layanan dan Kebijakan Privasi kami
-        </p>
+    <!-- Name Input -->
+    <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+        <input type="text" 
+               id="name" 
+               name="name" 
+               placeholder="Nama lengkap Anda"
+               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+               required>
     </div>
+
+    <!-- Email Input -->
+    <div>
+        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+        <input type="email" 
+               id="email" 
+               name="email" 
+               placeholder="nama@email.com"
+               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+               required>
+    </div>
+
+    <!-- Password Input -->
+    <div>
+        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+        <input type="password" 
+               id="password" 
+               name="password" 
+               placeholder="••••••••"
+               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+               required>
+    </div>
+
+    <!-- Confirm Password Input -->
+    <div>
+        <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
+        <input type="password" 
+               id="password_confirmation" 
+               name="password_confirmation" 
+               placeholder="••••••••"
+               class="block w-full pl-3 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+               required>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit"
+            class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out transform hover:scale-105">
+        Daftar
+    </button>
+</form>
+
 
 </body>
 </html>
